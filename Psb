@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SwiftShip — Courier Service</title>
+  <meta name="description" content="Fast, reliable courier deliveries. Create shipment, track parcels, and manage deliveries.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden>
+          <path fill="currentColor" d="M3 12L12 3l9 9-9 9L3 12z"></path>
+        </svg>
+        <span>SwiftShip</span>
+      </div>
+
+      <nav class="nav">
+        <a href="#create">Create Shipment</a>
+        <a href="tracking.html">Track</a>
+        <a href="dashboard.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Fast & Reliable Courier Delivery</h1>
+        <p>Book pickup, get real-time tracking and delivery notifications.</p>
+        <a href="#create" class="btn-primary">Create a shipment</a>
+      </div>
+    </section>
+
+    <section id="create" class="container form-section">
+      <h2>Create a Shipment</h2>
+      <form id="shipmentForm" class="form-grid">
+        <fieldset>
+          <legend>Sender</legend>
+          <label>Full name<input type="text" name="sender_name" required></label>
+          <label>Phone<input type="tel" name="sender_phone" required></label>
+          <label>Address<textarea name="sender_address" required></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Recipient</legend>
+          <label>Full name<input type="text" name="recipient_name" required></label>
+          <label>Phone<input type="tel" name="recipient_phone" required></label>
+          <label>Address<textarea name="recipient_address" required></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Parcel</legend>
+          <label>Weight (kg)<input type="number" step="0.01" name="weight" required></label>
+          <label>Dimensions (LxWxH cm)<input type="text" name="dimensions" placeholder="30x20x10" required></label>
+          <label>Service
+            <select name="service">
+              <option value="standard">Standard</option>
+              <option value="express">Express</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Create shipment</button>
+          <div id="createResult" class="muted"></div>
+        </div>
+      </form>
+    </section>
+
+    <section class="container track-quick">
+      <h3>Quick Track</h3>
+      <form id="quickTrack">
+        <input type="text" name="tracking" placeholder="Enter tracking number" required>
+        <button type="submit" class="btn-secondary">Track</button>
+      </form>
+      <div id="quickResult" class="muted"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> SwiftShip — Built with ❤️</small>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
